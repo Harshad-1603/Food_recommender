@@ -1,0 +1,8 @@
+tools/**
+*.bat
+*.md
+.git/**
+.venv/**
+__pycache__/**
+project_results/**
+artifact_build_report.json

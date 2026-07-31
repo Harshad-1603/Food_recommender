@@ -1,0 +1,243 @@
+{
+  "source_archive": "ui_artifacts.zip",
+  "artifact_mode": "project-export",
+  "recipe_parts": [
+    {
+      "name": "recipes_model_part_001.csv",
+      "rows": 4000,
+      "size_mb": 6.807
+    },
+    {
+      "name": "recipes_model_part_002.csv",
+      "rows": 4000,
+      "size_mb": 6.709
+    },
+    {
+      "name": "recipes_model_part_003.csv",
+      "rows": 4000,
+      "size_mb": 6.832
+    },
+    {
+      "name": "recipes_model_part_004.csv",
+      "rows": 4000,
+      "size_mb": 6.66
+    },
+    {
+      "name": "recipes_model_part_005.csv",
+      "rows": 4000,
+      "size_mb": 6.727
+    },
+    {
+      "name": "recipes_model_part_006.csv",
+      "rows": 4000,
+      "size_mb": 6.999
+    },
+    {
+      "name": "recipes_model_part_007.csv",
+      "rows": 4000,
+      "size_mb": 6.906
+    },
+    {
+      "name": "recipes_model_part_008.csv",
+      "rows": 4000,
+      "size_mb": 6.67
+    },
+    {
+      "name": "recipes_model_part_009.csv",
+      "rows": 4000,
+      "size_mb": 6.892
+    },
+    {
+      "name": "recipes_model_part_010.csv",
+      "rows": 4000,
+      "size_mb": 6.783
+    },
+    {
+      "name": "recipes_model_part_011.csv",
+      "rows": 4000,
+      "size_mb": 7.079
+    },
+    {
+      "name": "recipes_model_part_012.csv",
+      "rows": 405,
+      "size_mb": 0.698
+    }
+  ],
+  "recipe_rows": 44405,
+  "candidate_rows_aggregated": 1370664,
+  "prior_rows": 34093,
+  "selected_model": "weighted_blending",
+  "blend_weights": {
+    "cf_score": 0.15451600644006575,
+    "content_score": 0.38425779705253815,
+    "popularity_score": 0.43289457580376983,
+    "nutrition_score": 0.02833162070362626
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "size_mb": 0.0,
+      "sha256": "9e86faffe10e82116ad76ebeeff47ea740c69a40c34719ca884e86d11b69e028"
+    },
+    {
+      "path": ".python-version",
+      "size_mb": 0.0,
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    {
+      "path": ".vercelignore",
+      "size_mb": 0.0,
+      "sha256": "1f2dc0041ad177cf282e1a26a32cd7e97566c024d3c6c3a04f0ed20f2830a944"
+    },
+    {
+      "path": "DEPLOY_STEPS.txt",
+      "size_mb": 0.002,
+      "sha256": "51c1e042281b7b63934c51b2fd1d54b75c0c1b14bb881e47d98de8dcd1d85183"
+    },
+    {
+      "path": "FINAL_CHECK_BEFORE_GITHUB.bat",
+      "size_mb": 0.0,
+      "sha256": "50f930638a178abebe81ead9a592983813f944b472ac22a13afd0371e906bc36"
+    },
+    {
+      "path": "PREPARE_WITH_MY_REAL_MODEL.bat",
+      "size_mb": 0.0,
+      "sha256": "0c4b609aaa702fcdc28278bc985074eeac06ee8f76232abb62fe51e4bb11538a"
+    },
+    {
+      "path": "README.md",
+      "size_mb": 0.001,
+      "sha256": "5cf65172ccf733958626e43ed82e98b01621661ec563b9a0c4127055bbdc49aa"
+    },
+    {
+      "path": "app.py",
+      "size_mb": 0.006,
+      "sha256": "e59ef796611a9d4f1f1dadf8cfb3c71fe2aab6625cafe1585f05b156e63bb404"
+    },
+    {
+      "path": "backend/__init__.py",
+      "size_mb": 0.0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/recommender_service.py",
+      "size_mb": 0.019,
+      "sha256": "2ab7d3cf0fd3eda35466b118dd3b2760117afeb27660bfecd184f0ec13baf137"
+    },
+    {
+      "path": "project_results/final_hybrid_metrics.csv",
+      "size_mb": 0.0,
+      "sha256": "bda149e8b7b57efff9a498743f0281166e0434fbd3837ff73f745f3c55a002b0"
+    },
+    {
+      "path": "project_results/final_hybrid_recommendations.csv",
+      "size_mb": 2.482,
+      "sha256": "ba8412bedb356b96427b56acceec39e53690ed8706f30cd83cca0da53e417b15"
+    },
+    {
+      "path": "public/app.js",
+      "size_mb": 0.016,
+      "sha256": "00c77509c75e62b5b1f3607a0cbb73b98168d11566ad5ba301a5d11c1d9be34e"
+    },
+    {
+      "path": "public/index.html",
+      "size_mb": 0.007,
+      "sha256": "9b716b4b2d0c4d4e79b06008c86690de6f30801b033c17cf09a35faafc48dc4a"
+    },
+    {
+      "path": "public/styles.css",
+      "size_mb": 0.011,
+      "sha256": "946d8ce04f52039f3de778209a4a80c51e16a563e8fd67cb62291e7572819cb1"
+    },
+    {
+      "path": "requirements.txt",
+      "size_mb": 0.0,
+      "sha256": "0092a941e135d944e2b81ee0a05bc23dae4e8b7cc74225eebd2254eda4c629be"
+    },
+    {
+      "path": "tools/check_artifacts.py",
+      "size_mb": 0.002,
+      "sha256": "3b6cb3c0dbe3036e1d71287e3d688ab77564f9a9edd92f8ba1a568679c976e0d"
+    },
+    {
+      "path": "tools/prepare_real_artifacts.py",
+      "size_mb": 0.007,
+      "sha256": "cc0b11fdd3f3d6c7c8b61a1daab4c2ec2711a6a17bc77838e5cd973b875a10a4"
+    },
+    {
+      "path": "ui_artifacts/final_hybrid_manifest.json",
+      "size_mb": 0.003,
+      "sha256": "86329ddb3b4357e6d51390ffab561b4e31b76d61bba8f1c38118980974936e23"
+    },
+    {
+      "path": "ui_artifacts/recipe_priors.csv",
+      "size_mb": 2.696,
+      "sha256": "aba7a1c90e823146bdc129fb4e0cb010e442c36089a22e60650b8cf49a8c2cfe"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_001.csv",
+      "size_mb": 6.807,
+      "sha256": "c0a75f50aab63e0422fd997d5948e79d6286227fa98dab5f09f8b930875d3d6c"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_002.csv",
+      "size_mb": 6.709,
+      "sha256": "223c96feab6b5ca9837f5acaaa17c5f227a98575c12f011fccaa73bb134927d1"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_003.csv",
+      "size_mb": 6.832,
+      "sha256": "0744057e8841372a70ef5e0d7175a96727fac44c3fb1afb8bf3777946019c45f"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_004.csv",
+      "size_mb": 6.66,
+      "sha256": "19616d707a135d162cdc4b079db2d26150cea6be622b9a6f2ec4941e3f28c57e"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_005.csv",
+      "size_mb": 6.727,
+      "sha256": "7ab044d5d9b1dd0f0e22102921dd7e217c1db9df0661a288c931e77a4e8cfbd3"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_006.csv",
+      "size_mb": 6.999,
+      "sha256": "845395f9afa597ce20ec1f394339b7e419e0dd5b84407bba2ef514c40a694fae"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_007.csv",
+      "size_mb": 6.906,
+      "sha256": "9f30968c0bd4e58b9ea6ed7991bd586bd76d88f752194b0a2dbe5b28d9b9881a"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_008.csv",
+      "size_mb": 6.67,
+      "sha256": "85802810c7d04121a9bfb713c4630b7566811e7766ddb61e321f2056748d78d2"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_009.csv",
+      "size_mb": 6.892,
+      "sha256": "23f70cd4aa069bd9df666693b143a8fe2c91a982330d0d5b7fc5533f3752ca90"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_010.csv",
+      "size_mb": 6.783,
+      "sha256": "7a195a3a65d6c092db25d62215705cb17d179c60f509ddc4cfd90128f781cc5e"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_011.csv",
+      "size_mb": 7.079,
+      "sha256": "4469d6ae1a3e9a254abcf318ae47103026b3c2c54964342edf17f084cdcbb52d"
+    },
+    {
+      "path": "ui_artifacts/recipes_model_part_012.csv",
+      "size_mb": 0.698,
+      "sha256": "bf899dfb54b057a3b58ca9fdfffb7de29431980907aeff0e2764a99db335e088"
+    },
+    {
+      "path": "vercel.json",
+      "size_mb": 0.0,
+      "sha256": "8b2235c5600d9ae8825f2c783ff33eb4971585661f4602187ef80826fb9a3bc3"
+    }
+  ]
+}

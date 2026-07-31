@@ -1,0 +1,52 @@
+NOURISHMATCH — EXACT DEPLOYMENT STEPS
+======================================
+
+A. USE YOUR REAL PROJECT MODEL (recommended)
+1. Extract this ZIP.
+2. Double-click PREPARE_WITH_MY_REAL_MODEL.bat.
+3. Paste the full path to your original ui_artifacts folder.
+4. Wait until it prints Done.
+5. Open ui_artifacts/final_hybrid_manifest.json and confirm artifact_mode is project-export.
+
+B. UPLOAD TO GITHUB
+1. Use a clean repository or delete the old project files.
+2. Upload everything INSIDE this extracted folder to the repository root.
+3. app.py must be visible at the top level of the GitHub repository.
+4. public, backend and ui_artifacts must also be visible at the top level.
+
+C. IMPORT INTO VERCEL
+1. Import the GitHub repository.
+2. Application Preset: FastAPI.
+3. Root Directory: ./
+4. Leave Build Command and Output Directory empty.
+5. Deploy.
+
+D. TEST
+1. https://YOUR-SITE.vercel.app/api
+2. https://YOUR-SITE.vercel.app/api/health
+3. https://YOUR-SITE.vercel.app/
+
+If health says artifact_mode=demo, the website works but is using the included small demo data.
+If health says artifact_mode=project-export, it is using your compact full-project artifacts.
+
+
+IMPORTANT SIZE-SAFE STEP
+------------------------
+After running PREPARE_WITH_MY_REAL_MODEL.bat, ui_artifacts must contain compressed
+files named recipes_model_part_*.csv.xz. Do not upload the original 100+ MB CSV.
+
+Run this before GitHub upload:
+    python tools\check_artifacts.py
+
+
+VERSION 3 FIX
+-------------
+Use only normal split recipe files:
+    ui_artifacts\recipes_model_part_001.csv
+    ui_artifacts\recipes_model_part_002.csv
+    ...
+
+Delete every recipes_model_part_*.csv.xz file before upload.
+
+The manifest must contain:
+    "artifact_mode": "project-export"
