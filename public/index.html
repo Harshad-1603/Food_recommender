@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NourishMatch | Health Recipe Recommender</title>
+  <meta name="description" content="Health-aware hybrid recipe recommendations personalised to taste, time and nutrition goals." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="boot-card">
+      <div class="logo-mark">N</div>
+      <h1>Preparing NourishMatch</h1>
+      <p id="bootMessage">Checking the recommender API…</p>
+      <div class="progress"><span></span></div>
+      <pre id="bootError" class="hidden"></pre>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">N</div>
+        <div>
+          <strong>NourishMatch</strong>
+          <span>Health recipe recommender</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-heading">
+          <span>Profiles</span>
+          <span id="userCounter" class="counter">0 / 10</span>
+        </div>
+        <button id="newUserButton" class="button primary full">＋ Create profile</button>
+        <div id="userList" class="user-list"></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div id="modelStatus" class="status-card">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Model ready</strong>
+            <small>Final hybrid recommender</small>
+          </div>
+        </div>
+        <p>Profiles and feedback are remembered in this browser. Maximum 10 users.</p>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PERSONALISED NUTRITION</p>
+          <h1 id="pageTitle">Healthy recipes, chosen for you.</h1>
+          <p id="pageSubtitle">Create a profile to solve cold start and receive your Top-10 recipes.</p>
+        </div>
+        <div id="activeUserPill" class="active-user hidden"></div>
+      </header>
+
+      <nav id="tabs" class="tabs hidden">
+        <button data-tab="recommendations" class="tab active">Recommendations</button>
+        <button data-tab="saved" class="tab">Saved recipes</button>
+        <button data-tab="profile" class="tab">Profile settings</button>
+      </nav>
+
+      <section id="emptyState" class="empty-state">
+        <div class="hero-copy">
+          <span class="hero-badge">Hybrid AI + health preferences</span>
+          <h2>Tell us what you enjoy. We will rank recipes around your life.</h2>
+          <p>The cold-start questionnaire combines diet, goals, ingredients, cooking time and the validated hybrid model.</p>
+          <button id="emptyCreateButton" class="button primary large">Create your first profile</button>
+        </div>
+        <div class="hero-visual">
+          <div class="food-orbit orbit-one">🥗</div>
+          <div class="food-orbit orbit-two">🍲</div>
+          <div class="food-orbit orbit-three">🍓</div>
+          <div class="plate">🍽️</div>
+        </div>
+      </section>
+
+      <section id="recommendationsView" class="view hidden">
+        <div class="view-toolbar">
+          <div>
+            <h2>Your Top-10 matches</h2>
+            <p id="recommendationNote">Generated from the hybrid model and your current profile.</p>
+          </div>
+          <button id="refreshButton" class="button primary">↻ Generate recommendations</button>
+        </div>
+        <div id="recommendationMeta" class="meta-strip hidden"></div>
+        <div id="recommendationGrid" class="recipe-grid"></div>
+      </section>
+
+      <section id="savedView" class="view hidden">
+        <div class="view-toolbar">
+          <div>
+            <h2>Saved recipes</h2>
+            <p>Your shortlist for later.</p>
+          </div>
+          <button id="reloadSavedButton" class="button secondary">Refresh saved</button>
+        </div>
+        <div id="savedGrid" class="recipe-grid"></div>
+      </section>
+
+      <section id="profileView" class="view hidden">
+        <div class="view-toolbar">
+          <div>
+            <h2>Profile settings</h2>
+            <p>Update preferences or delete this demo user.</p>
+          </div>
+        </div>
+        <div id="profilePanel" class="profile-panel"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div class="modal-heading">
+        <p class="eyebrow">COLD-START ONBOARDING</p>
+        <h2 id="modalTitle">Create your health profile</h2>
+        <p>These answers personalise recommendations before any interaction history exists.</p>
+      </div>
+
+      <form id="profileForm">
+        <input type="hidden" id="editingUserId" />
+        <div class="form-grid">
+          <label class="field full-span">
+            <span>Name</span>
+            <input id="name" required maxlength="60" placeholder="e.g. Harshad" />
+          </label>
+
+          <label class="field">
+            <span>Diet</span>
+            <select id="diet">
+              <option>No restriction</option><option>Vegetarian</option><option>Vegan</option>
+              <option>Pescatarian</option><option>Gluten-free</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Main health goal</span>
+            <select id="healthGoal">
+              <option>Balanced</option><option>Weight loss</option><option>High protein</option>
+              <option>Low sugar</option><option>Low sodium</option><option>Heart healthy</option><option>Low carb</option>
+            </select>
+          </label>
+
+          <label class="field full-span">
+            <span>Favourite cuisines</span>
+            <div id="cuisineChips" class="chip-selector"></div>
+          </label>
+
+          <label class="field">
+            <span>Favourite ingredients</span>
+            <input id="preferredIngredients" placeholder="chicken, tomato, rice" />
+          </label>
+
+          <label class="field">
+            <span>Avoid / allergies</span>
+            <input id="avoidedIngredients" placeholder="peanuts, mushroom" />
+          </label>
+
+          <label class="field">
+            <span>Maximum cooking time</span>
+            <div class="range-row">
+              <input id="maxMinutes" type="range" min="10" max="120" step="5" value="40" />
+              <output id="maxMinutesValue">40 min</output>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Health priority</span>
+            <div class="range-row">
+              <input id="healthPriority" type="range" min="0" max="80" step="5" value="35" />
+              <output id="healthPriorityValue">35%</output>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Cooking skill</span>
+            <select id="cookingSkill"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select>
+          </label>
+
+          <label class="field">
+            <span>Spice preference</span>
+            <select id="spiceLevel"><option>Mild</option><option selected>Medium</option><option>Hot</option></select>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="button secondary" data-close-modal>Cancel</button>
+          <button type="submit" class="button primary">Save profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
